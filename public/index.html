@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Finance | Premium Stock Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#fafaf9",
+                        "background-dark": "#201d12",
+                        "ivory": "#f7f6f4",
+                        "navy-deep": "#1a2238",
+                        "forest-green": "#2d5a27",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+        }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        .mono-font { font-family: 'Space Mono', monospace; }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(26, 34, 56, 0.05) 0%, rgba(26, 34, 56, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Global Header -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-primary/10 dark:border-primary/20">
+<div class="max-w-[1080px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<h1 class="serif-font text-2xl font-bold tracking-tight text-primary">Stitch Finance</h1>
+<div class="relative hidden md:block">
+<span class="absolute left-0 bottom-0 w-full h-[1px] bg-primary/20"></span>
+<input id="search-input" class="bg-transparent border-none focus:ring-0 text-sm py-2 px-0 w-64 placeholder-slate-400" placeholder="Search markets..." type="text"/>
+<div id="search-results" class="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-50 hidden max-h-64 overflow-y-auto"></div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons-outlined text-[20px]">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full border border-primary/30 overflow-hidden bg-ivory">
+<img class="w-full h-full object-cover" data-alt="User profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADgpxnOm0Ik0rdJ-KhtnfDuqFbvkvCiFKmMSsmakvvuTr8eqddj6YW4yYFaepvbpMFZjFFi2NY8gYs1F981symdf-2jVry-rIZ-pxgcqDeLG31zhFo5qg-5FYy-FGfU8SIiC1dbg08EIs-B4zJyp8em1E_eSujhLLeNSweKst53CCYLf3dmTeBKsBdXi1_RGXrLpzRyg51bIste11ciJ5HpER_id5ZXoCjePuoPwffqdpofymSvW1fw1peMC_DwUJ-zAvJIh-oFpo"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 max-w-[1080px] mx-auto px-6">
+<!-- Ticker Ribbon -->
+<div class="flex items-center gap-4 mb-10 overflow-x-auto no-scrollbar pb-2">
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/20 bg-white flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="AAPL">
+<span class="font-semibold text-xs tracking-wider">AAPL</span>
+<span class="text-xs text-forest-green">+1.24%</span>
+</div>
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/10 bg-white/50 flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="MSFT">
+<span class="font-semibold text-xs tracking-wider">MSFT</span>
+<span class="text-xs text-forest-green">+0.82%</span>
+</div>
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/10 bg-white/50 flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="TSLA">
+<span class="font-semibold text-xs tracking-wider">TSLA</span>
+<span class="text-xs text-red-600">-2.15%</span>
+</div>
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/10 bg-white/50 flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="NVDA">
+<span class="font-semibold text-xs tracking-wider">NVDA</span>
+<span class="text-xs text-forest-green">+4.12%</span>
+</div>
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/10 bg-white/50 flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="BTC">
+<span class="font-semibold text-xs tracking-wider">BTC</span>
+<span class="text-xs text-forest-green">+0.45%</span>
+</div>
+<div class="ticker-chip flex-none px-4 py-2 rounded border border-primary/10 bg-white/50 flex items-center gap-3 cursor-pointer hover:border-primary/40 transition-colors" data-symbol="ETH">
+<span class="font-semibold text-xs tracking-wider">ETH</span>
+<span class="text-xs text-red-600">-0.12%</span>
+</div>
+</div>
+<!-- Main Display Card -->
+<div id="stock-card" class="relative bg-white dark:bg-slate-900/50 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-10 mb-8">
+<div id="stock-loading" class="hidden absolute inset-0 rounded-xl bg-white/80 dark:bg-slate-900/80 flex items-center justify-center z-10">
+<span class="material-icons-outlined animate-spin text-4xl text-primary">progress_activity</span>
+</div>
+<div class="flex justify-between items-start mb-8">
+<div>
+<div class="flex items-baseline gap-4 mb-1">
+<h2 id="stock-symbol" class="serif-font text-4xl font-bold tracking-tight">AAPL</h2>
+<span id="stock-exchange" class="text-slate-400 font-medium text-sm uppercase tracking-widest">NasdaqGS</span>
+</div>
+<p id="stock-company" class="text-slate-500 font-display">Apple Inc. • Consumer Electronics</p>
+</div>
+<div class="text-right">
+<div id="stock-price" class="mono-font text-6xl font-medium tracking-tighter mb-1">192.42</div>
+<div id="stock-change" class="flex items-center justify-end gap-2 font-medium text-forest-green">
+<span class="material-icons-outlined text-sm">trending_up</span>
+<span id="stock-change-text">+2.34 (1.23%)</span>
+</div>
+<p id="stock-updated" class="text-[10px] text-slate-400 mt-1 mono-font uppercase">Last updated: —</p>
+</div>
+</div>
+<!-- Chart Section -->
+<div class="relative h-[320px] w-full mb-8 border-b border-slate-50">
+<div class="absolute inset-0 chart-gradient rounded-t-xl"></div>
+<canvas id="stockChart" height="320" class="w-full"></canvas>
+<!-- Chart Labels -->
+<div class="absolute bottom-4 left-0 right-0 flex justify-between px-2">
+<div class="flex gap-8">
+<button class="text-[11px] font-bold text-primary border-b-2 border-primary pb-1 uppercase tracking-tighter">1D</button>
+<button class="text-[11px] font-medium text-slate-400 hover:text-slate-600 uppercase tracking-tighter">1W</button>
+<button class="text-[11px] font-medium text-slate-400 hover:text-slate-600 uppercase tracking-tighter">1M</button>
+<button class="text-[11px] font-medium text-slate-400 hover:text-slate-600 uppercase tracking-tighter">1Y</button>
+<button class="text-[11px] font-medium text-slate-400 hover:text-slate-600 uppercase tracking-tighter">All</button>
+</div>
+<div class="text-[10px] text-slate-300 mono-font uppercase">Real-time data stream active</div>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-ivory dark:bg-slate-800/50 p-6 rounded-lg border border-slate-100 dark:border-slate-800/50">
+<p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Market Cap</p>
+<p id="metric-market-cap" class="mono-font text-xl font-bold">—</p>
+</div>
+<div class="bg-ivory dark:bg-slate-800/50 p-6 rounded-lg border border-slate-100 dark:border-slate-800/50">
+<p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">P/E Ratio</p>
+<p id="metric-pe" class="mono-font text-xl font-bold">—</p>
+</div>
+<div class="bg-ivory dark:bg-slate-800/50 p-6 rounded-lg border border-slate-100 dark:border-slate-800/50">
+<p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">52W High</p>
+<p id="metric-52high" class="mono-font text-xl font-bold">—</p>
+</div>
+<div class="bg-ivory dark:bg-slate-800/50 p-6 rounded-lg border border-slate-100 dark:border-slate-800/50">
+<p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Volume</p>
+<p id="metric-volume" class="mono-font text-xl font-bold">—</p>
+</div>
+</div>
+</div>
+<!-- Secondary Insights -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2">
+<h3 class="serif-font text-xl font-bold mb-6">Market Sentiment</h3>
+<div class="bg-white dark:bg-slate-900/50 rounded-xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-10">
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Bearish</span>
+<div class="h-1.5 w-24 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-red-400 w-1/4"></div>
+</div>
+</div>
+<div class="text-center">
+<p class="text-3xl font-bold serif-font text-primary">Bullish</p>
+<p class="text-xs text-slate-400">Institutional Consensus</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Bullish</span>
+<div class="h-1.5 w-24 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-forest-green w-3/4"></div>
+</div>
+</div>
+</div>
+<p class="text-sm leading-relaxed text-slate-500 italic">
+                        "Apple continues to dominate the premium handset market with high-margin services revenue providing a robust floor for valuation amidst global headwinds."
+                    </p>
+</div>
+</div>
+<div>
+<h3 class="serif-font text-xl font-bold mb-6">Related Assets</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900/50 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-ivory flex items-center justify-center font-bold text-[10px]">MSFT</div>
+<span class="text-sm font-medium">Microsoft</span>
+</div>
+<span class="mono-font text-xs text-forest-green">+0.82%</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900/50 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-ivory flex items-center justify-center font-bold text-[10px]">GOOGL</div>
+<span class="text-sm font-medium">Alphabet Inc.</span>
+</div>
+<span class="mono-font text-xs text-red-500">-0.41%</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900/50 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-ivory flex items-center justify-center font-bold text-[10px]">AMZN</div>
+<span class="text-sm font-medium">Amazon.com</span>
+</div>
+<span class="mono-font text-xs text-forest-green">+1.15%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed Mobile/Mini Desktop) -->
+<footer class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-[400px] px-6">
+<div class="bg-navy-deep text-white rounded-full py-3 px-8 shadow-2xl flex items-center justify-between">
+<button class="flex items-center gap-2 hover:text-primary transition-colors">
+<span class="material-icons-outlined text-sm text-primary">add_circle</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Watchlist</span>
+</button>
+<div class="h-4 w-[1px] bg-white/20"></div>
+<button class="flex items-center gap-2 bg-primary px-6 py-2 rounded-full -my-1 text-navy-deep font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all">
+                Execute Trade
+            </button>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // ============================================
+    // PART 1: HELPER FUNCTIONS
+    // ============================================
+    // Format a number as currency (e.g. $192.42)
+    function formatPrice(value) {
+        var num = parseFloatSafe(value);
+        if (num === null) return '—';
+        return '$' + num.toFixed(2);
+    }
+    // Ensure percent string has % and is readable
+    function formatPercent(value) {
+        if (value == null || value === '') return '—';
+        var s = String(value).trim();
+        if (s.indexOf('%') === -1) s = s + '%';
+        return s;
+    }
+    // Format date string for "Last updated" display
+    function formatDate(dateString) {
+        if (!dateString) return '—';
+        try {
+            var d = new Date(dateString);
+            return isNaN(d.getTime()) ? dateString : d.toLocaleDateString(undefined, { dateStyle: 'medium' });
+        } catch (e) {
+            return dateString;
+        }
+    }
+    // Safe parse float for API strings (Alpha Vantage returns strings)
+    function parseFloatSafe(s) {
+        if (s == null || s === '') return null;
+        var n = parseFloat(String(s).replace(/,/g, ''));
+        return isNaN(n) ? null : n;
+    }
+
+    // ============================================
+    // PART 2: SEARCH FUNCTIONALITY
+    // ============================================
+    var searchDebounceTimer = null;
+    var searchInput = document.getElementById('search-input');
+    var searchResults = document.getElementById('search-results');
+
+    function renderSearchResults(matches) {
+        searchResults.innerHTML = '';
+        if (!matches || matches.length === 0) {
+            searchResults.classList.add('hidden');
+            return;
+        }
+        matches.forEach(function (item) {
+            var symbol = item['1. symbol'] || '';
+            var name = item['2. name'] || '';
+            var row = document.createElement('div');
+            row.className = 'px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer border-b border-slate-100 dark:border-slate-700 last:border-0';
+            row.textContent = symbol + ' — ' + name;
+            row.addEventListener('click', function () {
+                searchResults.classList.add('hidden');
+                searchInput.value = '';
+                loadStock(symbol, name);
+            });
+            searchResults.appendChild(row);
+        });
+        searchResults.classList.remove('hidden');
+    }
+
+    function runSearch(keywords) {
+        var trimmed = keywords.trim();
+        if (!trimmed) {
+            console.log('[Stock] Search: empty query, hiding dropdown');
+            searchResults.classList.add('hidden');
+            searchResults.innerHTML = '';
+            return;
+        }
+        var url = '/api/stock?endpoint=search&keywords=' + encodeURIComponent(trimmed);
+        console.log('[Stock] Search: fetching', url);
+        fetch(url)
+            .then(function (res) {
+                console.log('[Stock] Search: response status', res.status, res.statusText);
+                return res.json();
+            })
+            .then(function (data) {
+                var matches = data && data.bestMatches;
+                var list = Array.isArray(matches) ? matches : [];
+                console.log('[Stock] Search: result', { matchCount: list.length, hasError: !!(data && data.error), errorMessage: data && data.error });
+                renderSearchResults(list);
+            })
+            .catch(function (err) {
+                console.error('[Stock] Search failed:', err.message || err);
+                renderSearchResults([]);
+            });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            clearTimeout(searchDebounceTimer);
+            var value = searchInput.value || '';
+            searchDebounceTimer = setTimeout(function () { runSearch(value); }, 500);
+        });
+    }
+    // Click outside to close dropdown
+    document.addEventListener('click', function (e) {
+        if (searchResults && !searchResults.classList.contains('hidden') && searchInput && !searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+            searchResults.classList.add('hidden');
+        }
+    });
+
+    // ============================================
+    // PART 3: STOCK PRICE DISPLAY
+    // ============================================
+    var stockCard = document.getElementById('stock-card');
+    var stockLoading = document.getElementById('stock-loading');
+    var stockSymbolEl = document.getElementById('stock-symbol');
+    var stockExchangeEl = document.getElementById('stock-exchange');
+    var stockCompanyEl = document.getElementById('stock-company');
+    var stockPriceEl = document.getElementById('stock-price');
+    var stockChangeEl = document.getElementById('stock-change');
+    var stockUpdatedEl = document.getElementById('stock-updated');
+
+    function loadStock(symbol, companyName) {
+        console.log('[Stock] loadStock called', { symbol: symbol, companyName: companyName || '(none)' });
+        if (!symbol) return;
+        if (stockLoading) stockLoading.classList.remove('hidden');
+        var quoteUrl = '/api/stock?endpoint=quote&symbol=' + encodeURIComponent(symbol);
+        console.log('[Stock] Quote: fetching', quoteUrl);
+        fetch(quoteUrl)
+            .then(function (res) {
+                console.log('[Stock] Quote: response status', res.status, res.statusText);
+                return res.json();
+            })
+            .then(function (data) {
+                console.log('[Stock] Quote: response keys', data ? Object.keys(data) : 'null', 'has Global Quote:', !!(data && data['Global Quote']));
+                if (!data || !data['Global Quote']) {
+                    console.error('[Stock] Quote: invalid response', data && data.error ? { error: data.error } : 'no Global Quote');
+                    if (stockLoading) stockLoading.classList.add('hidden');
+                    return;
+                }
+                var q = data['Global Quote'];
+                var sym = q['01. symbol'] || symbol;
+                var price = q['05. price'];
+                var change = q['09. change'];
+                var changePct = q['10. change percent'];
+                var latestDay = q['07. latest trading day'];
+                var changeNum = parseFloatSafe(change);
+
+                if (stockSymbolEl) stockSymbolEl.textContent = sym;
+                if (stockExchangeEl) stockExchangeEl.textContent = 'NYSE'; // API doesn't provide; keep generic or leave as-is
+                if (stockCompanyEl) stockCompanyEl.textContent = companyName || sym;
+                if (stockPriceEl) stockPriceEl.textContent = formatPrice(price);
+                if (stockChangeEl) {
+                    var sign = changeNum !== null && changeNum >= 0 ? '+' : '';
+                    var changeTextEl = document.getElementById('stock-change-text');
+                    if (changeTextEl) changeTextEl.textContent = sign + (change || '—') + ' (' + formatPercent(changePct) + ')';
+                    stockChangeEl.className = 'flex items-center justify-end gap-2 font-medium ' + (changeNum !== null && changeNum >= 0 ? 'text-forest-green' : 'text-red-600');
+                    var icon = stockChangeEl.querySelector('.material-icons-outlined');
+                    if (icon) icon.textContent = changeNum !== null && changeNum >= 0 ? 'trending_up' : 'trending_down';
+                }
+                if (stockUpdatedEl) stockUpdatedEl.textContent = 'Last updated: ' + formatDate(latestDay);
+                if (stockCard) stockCard.classList.remove('hidden');
+                if (stockLoading) stockLoading.classList.add('hidden');
+
+                console.log('[Stock] Quote: success', { symbol: sym, price: price });
+                loadChart(symbol);
+                updateMetricsPlaceholders();
+            })
+            .catch(function (err) {
+                console.error('[Stock] Quote: fetch failed', err.message || err);
+                if (stockLoading) stockLoading.classList.add('hidden');
+            });
+    }
+
+    // ============================================
+    // PART 4: CHART DISPLAY
+    // ============================================
+    var stockChartInstance = null;
+
+    function loadChart(symbol) {
+        var url = '/api/stock?endpoint=daily&symbol=' + encodeURIComponent(symbol);
+        console.log('[Stock] Chart: fetching', url);
+        fetch(url)
+            .then(function (res) {
+                console.log('[Stock] Chart: response status', res.status, res.statusText);
+                return res.json();
+            })
+            .then(function (data) {
+                var timeSeries = data && data['Time Series (Daily)'];
+                console.log('[Stock] Chart: response keys', data ? Object.keys(data) : 'null', 'has Time Series (Daily):', !!(timeSeries && typeof timeSeries === 'object'));
+                if (!timeSeries || typeof timeSeries !== 'object') {
+                    console.log('[Stock] Chart: no daily data', data && data.error ? { error: data.error } : '');
+                    if (stockChartInstance) {
+                        stockChartInstance.destroy();
+                        stockChartInstance = null;
+                    }
+                    return;
+                }
+                var dates = Object.keys(timeSeries).sort().reverse();
+                var last30 = dates.slice(0, 30).reverse();
+                var labels = last30;
+                var values = last30.map(function (d) { return parseFloatSafe(timeSeries[d]['4. close']) || 0; });
+
+                var canvas = document.getElementById('stockChart');
+                if (!canvas || typeof Chart === 'undefined') return;
+                var ctx = canvas.getContext('2d');
+                if (stockChartInstance) {
+                    stockChartInstance.destroy();
+                    stockChartInstance = null;
+                }
+                console.log('[Stock] Chart: drawing', { dateCount: labels.length, firstDate: labels[0], lastDate: labels[labels.length - 1] });
+                stockChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Close',
+                            data: values,
+                            borderColor: '#1E3A5F',
+                            backgroundColor: 'rgba(30, 58, 95, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function (ctx) {
+                                        var v = ctx.parsed.y;
+                                        return '$' + (typeof v === 'number' ? v.toFixed(2) : v);
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { display: true },
+                            y: {
+                                display: true,
+                                ticks: {
+                                    callback: function (value) { return '$' + value; }
+                                }
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(function (err) {
+                console.error('[Stock] Chart: fetch failed', err.message || err);
+            });
+    }
+
+    // ============================================
+    // PART 5: METRICS DISPLAY
+    // ============================================
+    function updateMetricsPlaceholders() {
+        var cap = document.getElementById('metric-market-cap');
+        var pe = document.getElementById('metric-pe');
+        var high = document.getElementById('metric-52high');
+        var vol = document.getElementById('metric-volume');
+        if (cap) cap.textContent = '—';
+        if (pe) pe.textContent = '—';
+        if (high) high.textContent = '—';
+        if (vol) vol.textContent = '—';
+    }
+
+    // ============================================
+    // PART 6: PAGE INITIALIZATION
+    // ============================================
+    function init() {
+        console.log('[Stock] init');
+        var chips = document.querySelectorAll('.ticker-chip');
+        console.log('[Stock] init: ticker chips found', chips.length);
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var sym = chip.getAttribute('data-symbol');
+                if (sym) loadStock(sym);
+            });
+        });
+        console.log('[Stock] init: auto-loading AAPL');
+        loadStock('AAPL');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+</script>
+</body></html>
